@@ -521,7 +521,7 @@
                 <div><p class="eyebrow">Open source</p><h2 id="contributions-title" class="section-title">Open-source contributions</h2></div>
                 <p class="section-intro">Work on evaluation correctness, retrieval systems, and parameter-efficient fine-tuning.</p>
             </div>
-            <p class="status-snapshot"><time datetime="2026-11-14">November 2026</time> · 1 merged pull request · 4 open pull requests · 1 open issue</p>
+            <p class="status-snapshot">As of <time datetime="2026-11-22">22 Nov 2026</time> · 1 merged pull request · 5 open pull requests · 1 open issue</p>
             <div class="contribution-carousel" role="region" aria-roledescription="carousel" aria-label="Open-source contributions">
             <div class="contribution-grid contribution-track" id="contribution-track" tabindex="0" aria-label="Contribution cards">
                 <article class="contribution-card">
@@ -532,6 +532,15 @@
                     <div class="evidence-line">Merged Nov 2026 · verified end to end on PostgreSQL</div>
                     <details><summary>Technical overview</summary><div class="contribution-notes"><p><strong>Problem:</strong> interrupted cleanup can leave document status inconsistent with stored data.</p><p><strong>Change:</strong> track DELETING state, isolate it from ingestion, preserve it during scans, and expose it in the interface.</p><p><strong>Evidence:</strong> focused deletion lifecycle and WebUI tests in the PR. Before merging, the maintainer added regression tests and ran a fault-injected end-to-end check on PostgreSQL 18, confirming interrupted deletions stay visible and complete cleanly on retry.</p></div></details>
                     <a class="contribution-link" href="https://github.com/HKUDS/LightRAG/pull/4312">View pull request <span aria-hidden="true">↗</span><span class="sr-only"> for LightRAG #4312</span></a>
+                </article>
+                <article class="contribution-card">
+                    <div class="contribution-topline"><span class="work-area">RAG performance &amp; recovery</span><span class="work-status">Open PR</span></div>
+                    <h3>LightRAG <span class="work-number">#4519</span></h3>
+                    <p class="contribution-summary">Batch deletion <br>with one KG rebuild</p>
+                    <p>Eliminates repeated rebuilds of shared entities and relations during batch deletion, while keeping interrupted operations recoverable. Submitted as a follow-up to the merged deletion-state fix.</p>
+                    <div class="evidence-line">18 regression cases · restart recovery</div>
+                    <details><summary>Technical overview</summary><div class="contribution-notes"><p>Defers one knowledge-graph rebuild until batch finalization, retains durable recovery anchors, and batches source-tracking reads. Objects with dangling source references are preserved with recovery warnings so they cannot block the entire deletion.</p><p>Regression tests cover cancellation, rebuild and cleanup failures, and reopening JSON, vector, and NetworkX storage after interruption. A two-document comparison reduced rebuilds from two to one and simulated summary-model calls from six to three, with matching final graph, vector, and tracking state.</p><p>Maintainer review changes are addressed; all five GitHub Actions workflows passed. <a href="https://github.com/HKUDS/LightRAG/pull/4519#issuecomment-7075189163">Review response and validation</a>.</p></div></details>
+                    <a class="contribution-link" href="https://github.com/HKUDS/LightRAG/pull/4519">View pull request<span class="sr-only"> for LightRAG #4519</span></a>
                 </article>
                 <article class="contribution-card">
                     <div class="contribution-topline"><span class="work-area">Agent memory</span><span class="work-status">2 open PRs</span></div>
@@ -615,6 +624,8 @@
             </div>
             <div class="news-scroll-panel" role="region" aria-label="Career and research updates" tabindex="0">
             <ol class="news-list">
+                <li><time datetime="2026-11-22">22 Nov 2026</time><div><span class="news-kind">Contribution update</span><a href="https://github.com/HKUDS/LightRAG/pull/4519#issuecomment-7075189163">LightRAG batch-deletion update passes CI</a><p>Addressed maintainer feedback on recovery, batched storage reads, and cancellation handling. All five CI workflows passed; PR #4519 awaits further review.</p></div></li>
+                <li><time datetime="2026-11-20">20 Nov 2026</time><div><span class="news-kind">Pull request submitted</span><a href="https://github.com/HKUDS/LightRAG/pull/4519">Submitted batch deletion optimization for LightRAG</a><p>Following the maintainer’s request, implemented one shared knowledge-graph rebuild per batch, with durable retry recovery and source-file cleanup after finalization.</p></div></li>
                 <li><time datetime="2026-11-14">14 Nov 2026</time><div><span class="news-kind">Pull request merged</span><a href="https://github.com/HKUDS/LightRAG/pull/4312">LightRAG merged my fix for interrupted document deletions <span aria-hidden="true">↗</span></a><p>Partially deleted documents now stay visible as “deleting” and can be retried safely, verified by the maintainer end to end on PostgreSQL.</p></div></li>
                 <li><time datetime="2026-11-10">10 Nov 2026</time><div><span class="news-kind">Pull request submitted</span><a href="https://github.com/huggingface/peft/pull/4142">Submitted a fix for weighted adapter merging in PEFT <span aria-hidden="true">↗</span></a><p>Verified the LoRA and IA³ fix in eight CPU regression cases, including saving and reloading the combined adapter.</p></div></li>
                 <li><time datetime="2026-11-09">09 Nov 2026</time><div><span class="news-kind">Open-source evaluation</span><a href="https://github.com/getzep/graphiti/pull/1970#issuecomment-6737433944">Evaluated temporal retrieval in Graphiti <span aria-hidden="true">↗</span></a><p>Ran 21 retrieval cases on Neo4j and reproduced two ways a search can miss a fact that was valid at the requested time.</p></div></li>
