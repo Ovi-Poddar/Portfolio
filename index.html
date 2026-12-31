@@ -133,13 +133,17 @@
                         <h3>Applied AI projects</h3>
                         <p>Fine-tuning, agent workflows, and retrieval systems</p>
                     </div>
-                    <span class="projects-count">6</span>
+                    <span class="projects-count">7</span>
                 </div>
                 <div class="projects-showcase" data-showcase="ai">
                     <nav class="projects-nav" aria-label="AI project navigation">
                         <button type="button" class="project-nav-item active" data-target="ai-project-1">
                             <span class="project-nav-title">Amazon Price Prediction</span>
                             <span class="project-nav-meta">LLM Engineering Capstone · 2026</span>
+                        </button>
+                        <button type="button" class="project-nav-item" data-target="ai-project-dhaka">
+                            <span class="project-nav-title">Dhaka Property RAG</span>
+                            <span class="project-nav-meta">Hybrid retrieval · 2026</span>
                         </button>
                         <button type="button" class="project-nav-item" data-target="ai-project-2">
                             <span class="project-nav-title">Agentic Chatbot</span>
@@ -208,6 +212,39 @@
                             <div class="project-links">
                                 <a href="https://github.com/Ovi-Poddar/Amazon-Price-Predictor" class="project-link">
                                     <i class="fab fa-github"></i> GitHub
+                                </a>
+                            </div>
+                        </article>
+                        <article class="project-detail-panel" id="ai-project-dhaka">
+                            <div class="project-detail-header">
+                                <h4>Dhaka Property RAG</h4>
+                                <span class="project-year">2026</span>
+                            </div>
+                            <p class="project-description">Built a Bangla and English research assistant for people renting a home, buying a flat or plot, or researching building approvals in Dhaka. It searches 23 official legal passages, shows the provision behind each answer point, and offers a cited rental checklist.</p>
+                            <figure class="system-figure">
+                                <figcaption>How a question becomes a cited answer</figcaption>
+                                <ol class="rag-flow">
+                                    <li><span>Scope check</span><strong>LangGraph</strong><small>Decline requests that need unavailable records or rules</small></li>
+                                    <li><span>Retrieve</span><strong>BM25 + LanceDB</strong><small>Fuse keyword and OpenAI embedding results</small></li>
+                                    <li><span>Select evidence</span><strong>Reranking and provision matching</strong><small>Choose passages that support each part of the question</small></li>
+                                    <li><span>Answer</span><strong>GPT-5.4 mini</strong><small>Show a validated citation beside each supported point</small></li>
+                                </ol>
+                            </figure>
+                            <div class="case-findings">
+                                <div><h5>Evaluation</h5><p>All 49 curated offline cases passed in GitHub Actions across four retrieval modes. On the scenario set used during development, complete answers improved from 2 of 11 to 11 of 11 while all five unsupported questions still triggered abstention.</p></div>
+                                <div><h5>Live verification</h5><p>One English and one Bangla multi-part question returned the expected citations and reused the local vector index. Request traces expose the selected sources, stage timings, and token usage.</p></div>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">LangGraph</span>
+                                <span class="tech-tag">SQLite FTS5</span>
+                                <span class="tech-tag">LanceDB</span>
+                                <span class="tech-tag">OpenAI API</span>
+                                <span class="tech-tag">GitHub Actions</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Ovi-Poddar/dhaka-property-rag" class="project-link">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                 </a>
                             </div>
                         </article>
