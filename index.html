@@ -133,7 +133,7 @@
                         <h3>Applied AI projects</h3>
                         <p>Fine-tuning, agent workflows, and retrieval systems</p>
                     </div>
-                    <span class="projects-count">7</span>
+                    <span class="projects-count">8</span>
                 </div>
                 <div class="projects-showcase" data-showcase="ai">
                     <nav class="projects-nav" aria-label="AI project navigation">
@@ -144,6 +144,10 @@
                         <button type="button" class="project-nav-item" data-target="ai-project-dhaka">
                             <span class="project-nav-title">Dhaka Property RAG</span>
                             <span class="project-nav-meta">Hybrid retrieval · 2026</span>
+                        </button>
+                        <button type="button" class="project-nav-item" data-target="ai-project-expense-mcp">
+                            <span class="project-nav-title">Month-End Expense Review</span>
+                            <span class="project-nav-meta">MCP &amp; tool calling · 2026</span>
                         </button>
                         <button type="button" class="project-nav-item" data-target="ai-project-2">
                             <span class="project-nav-title">Agentic Chatbot</span>
@@ -246,6 +250,33 @@
                                 <a href="https://github.com/Ovi-Poddar/dhaka-property-rag" class="project-link">
                                     <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                 </a>
+                            </div>
+                        </article>
+                        <article class="project-detail-panel" id="ai-project-expense-mcp">
+                            <div class="project-detail-header">
+                                <h4>Month-End Expense Review MCP</h4>
+                                <span class="project-year">2026</span>
+                            </div>
+                            <p class="project-description">Built a local assistant for reviewing cash flow from Excel and CSV exports. It separates expenses, income, and internal transfers, flags unpaired entries, and explains findings with source-row references.</p>
+                            <figure class="system-figure">
+                                <figcaption>From a spending question to its source rows</figcaption>
+                                <ol class="rag-flow">
+                                    <li><span>Import</span><strong>Excel or CSV</strong><small>Map transaction fields and preserve row numbers</small></li>
+                                    <li><span>Select a tool</span><strong>OpenAI Responses API</strong><small>Choose a read-only tool for the question</small></li>
+                                    <li><span>Review</span><strong>Python MCP server</strong><small>Reconcile transfers and calculate amounts in minor units</small></li>
+                                    <li><span>Verify</span><strong>Source rows and exports</strong><small>Inspect the evidence or download a review</small></li>
+                                </ol>
+                            </figure>
+                            <div class="case-findings">
+                                <div><h5>Engineering</h5><p>A Streamlit host routes model requests through an embedded MCP client over stdio. Spreadsheet calculations run locally. Sending selected data from a user upload to OpenAI requires opt-in.</p></div>
+                                <div><h5>Verification</h5><p>12 automated tests cover calculations, transfer ambiguity, and MCP integration. A live OpenAI test traced a spending change to rows in a synthetic ledger. Cash-flow tool selection was tested with simulated model responses.</p></div>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Model Context Protocol</span>
+                                <span class="tech-tag">OpenAI Responses API</span>
+                                <span class="tech-tag">Streamlit</span>
+                                <span class="tech-tag">Integration Testing</span>
                             </div>
                         </article>
                         <article class="project-detail-panel" id="ai-project-2">
