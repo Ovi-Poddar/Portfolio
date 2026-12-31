@@ -133,13 +133,21 @@
                         <h3>Applied AI projects</h3>
                         <p>Fine-tuning, agent workflows, and retrieval systems</p>
                     </div>
-                    <span class="projects-count">6</span>
+                    <span class="projects-count">8</span>
                 </div>
                 <div class="projects-showcase" data-showcase="ai">
                     <nav class="projects-nav" aria-label="AI project navigation">
                         <button type="button" class="project-nav-item active" data-target="ai-project-1">
                             <span class="project-nav-title">Amazon Price Prediction</span>
                             <span class="project-nav-meta">LLM Engineering Capstone · 2026</span>
+                        </button>
+                        <button type="button" class="project-nav-item" data-target="ai-project-dhaka">
+                            <span class="project-nav-title">Dhaka Property RAG</span>
+                            <span class="project-nav-meta">Hybrid retrieval · 2026</span>
+                        </button>
+                        <button type="button" class="project-nav-item" data-target="ai-project-expense-mcp">
+                            <span class="project-nav-title">Month-End Expense Review</span>
+                            <span class="project-nav-meta">MCP &amp; tool calling · 2026</span>
                         </button>
                         <button type="button" class="project-nav-item" data-target="ai-project-2">
                             <span class="project-nav-title">Agentic Chatbot</span>
@@ -209,6 +217,66 @@
                                 <a href="https://github.com/Ovi-Poddar/Amazon-Price-Predictor" class="project-link">
                                     <i class="fab fa-github"></i> GitHub
                                 </a>
+                            </div>
+                        </article>
+                        <article class="project-detail-panel" id="ai-project-dhaka">
+                            <div class="project-detail-header">
+                                <h4>Dhaka Property RAG</h4>
+                                <span class="project-year">2026</span>
+                            </div>
+                            <p class="project-description">Built a Bangla and English research assistant for people renting a home, buying a flat or plot, or researching building approvals in Dhaka. It searches 23 official legal passages, shows the provision behind each answer point, and offers a cited rental checklist.</p>
+                            <figure class="system-figure">
+                                <figcaption>How a question becomes a cited answer</figcaption>
+                                <ol class="rag-flow">
+                                    <li><span>Scope check</span><strong>LangGraph</strong><small>Decline requests that need unavailable records or rules</small></li>
+                                    <li><span>Retrieve</span><strong>BM25 + LanceDB</strong><small>Fuse keyword and OpenAI embedding results</small></li>
+                                    <li><span>Select evidence</span><strong>Reranking and provision matching</strong><small>Choose passages that support each part of the question</small></li>
+                                    <li><span>Answer</span><strong>GPT-5.4 mini</strong><small>Show a validated citation beside each supported point</small></li>
+                                </ol>
+                            </figure>
+                            <div class="case-findings">
+                                <div><h5>Evaluation</h5><p>All 49 curated offline cases passed in GitHub Actions across four retrieval modes. On the scenario set used during development, complete answers improved from 2 of 11 to 11 of 11 while all five unsupported questions still triggered abstention.</p></div>
+                                <div><h5>Live verification</h5><p>One English and one Bangla multi-part question returned the expected citations and reused the local vector index. Request traces expose the selected sources, stage timings, and token usage.</p></div>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">LangGraph</span>
+                                <span class="tech-tag">SQLite FTS5</span>
+                                <span class="tech-tag">LanceDB</span>
+                                <span class="tech-tag">OpenAI API</span>
+                                <span class="tech-tag">GitHub Actions</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Ovi-Poddar/dhaka-property-rag" class="project-link">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </article>
+                        <article class="project-detail-panel" id="ai-project-expense-mcp">
+                            <div class="project-detail-header">
+                                <h4>Month-End Expense Review MCP</h4>
+                                <span class="project-year">2026</span>
+                            </div>
+                            <p class="project-description">Built a local assistant for reviewing cash flow from Excel and CSV exports. It separates expenses, income, and internal transfers, flags unpaired entries, and explains findings with source-row references.</p>
+                            <figure class="system-figure">
+                                <figcaption>From a spending question to its source rows</figcaption>
+                                <ol class="rag-flow">
+                                    <li><span>Import</span><strong>Excel or CSV</strong><small>Map transaction fields and preserve row numbers</small></li>
+                                    <li><span>Select a tool</span><strong>OpenAI Responses API</strong><small>Choose a read-only tool for the question</small></li>
+                                    <li><span>Review</span><strong>Python MCP server</strong><small>Reconcile transfers and calculate amounts in minor units</small></li>
+                                    <li><span>Verify</span><strong>Source rows and exports</strong><small>Inspect the evidence or download a review</small></li>
+                                </ol>
+                            </figure>
+                            <div class="case-findings">
+                                <div><h5>Engineering</h5><p>A Streamlit host routes model requests through an embedded MCP client over stdio. Spreadsheet calculations run locally. Sending selected data from a user upload to OpenAI requires opt-in.</p></div>
+                                <div><h5>Verification</h5><p>12 automated tests cover calculations, transfer ambiguity, and MCP integration. A live OpenAI test traced a spending change to rows in a synthetic ledger. Cash-flow tool selection was tested with simulated model responses.</p></div>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Model Context Protocol</span>
+                                <span class="tech-tag">OpenAI Responses API</span>
+                                <span class="tech-tag">Streamlit</span>
+                                <span class="tech-tag">Integration Testing</span>
                             </div>
                         </article>
                         <article class="project-detail-panel" id="ai-project-2">
